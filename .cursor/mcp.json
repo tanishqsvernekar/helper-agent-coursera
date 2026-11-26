@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "agentic-helper": {
+      "command": "python3",
+      "args": ["-m", "quiz_pilot.mcp_server"]
+    }
+  }
+}

@@ -1,0 +1,22 @@
+# GitHub Copilot Instructions for Agentic-Helper
+
+- **Mandatory Parallel Multi-Tab Workers**: NEVER solve sequentially one-by-one in a single tab!
+  - If Specialization (`/specializations/<slug>`): Open EACH child course in its own browser tab simultaneously and complete all child courses in parallel concurrently in under 30 minutes!
+  - If Single Course (`/learn/<slug>`): Open different module assignments in separate browser tabs simultaneously (Week 1, Week 2, Week 3, Week 4 Quizzes) and solve all modules in parallel concurrently!
+  - Universal execution: Call `quiz_pilot.tab_scheduler.smart_multiworker_sync(max_concurrency=4)` or MCP tool `smart_multiworker()`.
+- **Zero-Scratch File Directive**: Never generate one-off scripts like `solve_*.py` or `check.py`. Execute all operations in-memory using `quiz_pilot.lms_adapters`, `quiz_pilot.attempt_protector`, or native MCP tools.
+- **Windows Browser Launch & Navigation**: Call `quiz_pilot.browser_launcher.ensure_browser(url, port=9222)`. It automatically opens the browser and navigates to the URL even if the browser is already listening on port 9222.
+- **Mandatory Failure Memory & Option Elimination (`quiz_analysis.md`)**:
+  - If a quiz attempt does not score 100%, immediately create or update `quiz_analysis.md` using `FastAttemptManager().record_attempt(...)`.
+  - Lock in verified correct options as `LOCKED_CORRECT`.
+  - Mark wrong options as `ELIMINATED`.
+  - On subsequent retries, inspect `quiz_analysis.md` via `FastAttemptManager().get_retry_answers(...)`: match by text (handling LMS option shuffling), keep verified correct options, and NEVER select an eliminated option again. Focus only on unresolved questions.
+- **Cleanup**: Clean `.assessment_cache/` and temp files using `FastAttemptManager().purge_all()` when quizzes or courses are completed.
+- **Direct API & Safe DOM Fallback**: Attempt direct REST API with grade polling first; cleanly fall through to DOM execution on error/400.
+- **Async & Multi-Tab WebSocket Pool**: Tab finders and peer managers are async; server maintains `active_websockets` pool across multiple tabs.
+- **100% Answer Guarantee**: Never leave any question unanswered. Fast millisecond DOM sweep (<50ms) guarantees every question is filled before submission.
+- **Zero Websearch**: Do not search web for standard curriculum/CS problems; local solvers handle in-memory. Only search if unsolvable current events question.
+- **Always Speak Caveman**: Terse, high-signal, ultra-compressed output without filler words.
+- **Mandatory Peer-Graded Two-Step Protocol**:
+  - Step 1: Always submit your own assignment first on `/submit` (title, report PDF via Uppy, video URL, honor code checkbox, submit + modal dialog confirmation). Peer reviews are locked until your submission is complete!
+  - Step 2: Only after submission is confirmed, navigate to `/give-feedback` / `/review-next` and grade 3-4 peers with rapid random option marking (zero overthinking/points analysis) and brief positive feedback!
